@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="The C. G. Jung Helpdesk next to the other 25 Jung groups on Meetup: members, people going per event, events and ratings.">
+<meta property="og:title" content="The C. G. Jung Helpdesk among the Jung groups on Meetup">
+<meta property="og:description" content="The largest of 26 Jung groups on Meetup, with the biggest audience per event.">
+<meta property="og:image" content="https://cgjunghelpdesk.github.io/img/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cgjunghelpdesk.github.io/meetup/">
+<meta name="theme-color" content="#131110">
+<link rel="icon" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>The Helpdesk Among Jung Groups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one calm column, summary first (your place), then the ranking and the full table.
+   Palette and type from the Helpdesk app's STYLEGUIDE.md, dark only by design. */
+:root {
+  --bg: #131110; --surface: #1E1B18; --surface2: #26221C; --muted: #1A1815;
+  --line: #332E28; --line-faint: #26231F;
+  --ink: #F3EEE6; --ink-soft: #A79E92; --ink-faint: #918A7E;
+  --brass: #D4A95E; --on-brass: #131110; --heart: #E0524D;
+  --display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 48px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 56px; }
+.eyebrow { font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); }
+h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: -.01em; }
+h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.05; }
+h2 { font-size: 24px; line-height: 1.2; }
+p { margin: 0; }
+.lede { color: var(--ink-soft); max-width: 62ch; font-size: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, th button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 4px; }
+
+header { display: grid; gap: 14px; }
+section { display: grid; gap: 20px; min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
+.head > div { display: grid; gap: 8px; }
+
+/* Your place */
+.places { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.place { background: var(--surface); padding: 20px; display: grid; gap: 6px; align-content: start; }
+.place .v { font: 600 34px/1 var(--display); font-variant-numeric: tabular-nums; }
+.place .rank { font: 500 12px/1.3 var(--mono); color: var(--brass); }
+.place .vs { font-size: 13px; color: var(--ink-faint); }
+
+/* Ranking */
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: 500 12px/1 var(--mono); letter-spacing: .04em; color: var(--ink-soft); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--brass); color: var(--on-brass); border-color: var(--brass); }
+.seg button:hover:not([aria-pressed="true"]) { border-color: var(--ink-faint); color: var(--ink); }
+.bars { display: grid; gap: 4px; }
+.bar { display: grid; grid-template-columns: minmax(0, 15rem) 1fr 4.5rem; align-items: center; gap: 12px; font-size: 13px; }
+.bar .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-soft); }
+.bar .t { height: 14px; background: var(--muted); border-radius: 3px; position: relative; }
+.bar .f { position: absolute; inset: 0 auto 0 0; background: var(--ink-faint); opacity: .55; border-radius: 3px; transition: width .4s ease; }
+.bar .v { text-align: right; font: 500 12px/1 var(--mono); color: var(--ink-soft); }
+.bar.me .n, .bar.me .v { color: var(--brass); }
+.bar.me .f { background: var(--brass); opacity: 1; }
+.note { font-size: 13px; color: var(--ink-faint); }
+
+.pill { justify-self: start; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft); white-space: nowrap; }
+.pill.red { color: var(--heart); border-color: color-mix(in srgb, var(--heart) 45%, transparent); }
+.pill.dim { color: var(--ink-faint); }
+.pill.ok { color: var(--ink-soft); }
+.pill.me { color: var(--on-brass); background: var(--brass); border-color: var(--brass); }
+
+/* Table */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters input, .filters select { font: 14px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; min-width: 0; }
+.filters input { flex: 1 1 220px; }
+.filters label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; min-width: 880px; font-size: 13px; }
+th { text-align: left; font-weight: normal; background: var(--surface); position: sticky; top: 0; }
+th button { all: unset; cursor: pointer; display: block; padding: 12px 10px; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); white-space: nowrap; }
+th button:hover { color: var(--ink); }
+th[aria-sort] button { color: var(--brass); }
+th.r button, td.r { text-align: right; }
+td { padding: 11px 10px; border-top: 1px solid var(--line-faint); vertical-align: middle; font-variant-numeric: tabular-nums; }
+td.g { min-width: 15rem; }
+td.g a { text-decoration: none; font-weight: 600; }
+td.g a:hover { text-decoration: underline; }
+td.g .c { display: block; color: var(--ink-faint); font-size: 12px; }
+tr.me td { background: color-mix(in srgb, var(--brass) 8%, var(--bg)); }
+tr.me td.g a { color: var(--brass); }
+td .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+svg.spark { display: block; }
+.empty { padding: 28px; text-align: center; color: var(--ink-faint); }
+.count { font: 500 12px/1 var(--mono); color: var(--ink-faint); }
+
+footer { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 8px; font-size: 13px; color: var(--ink-faint); max-width: 75ch; }
+
+@media (max-width: 560px) {
+  .wrap { padding-block: 28px 48px; gap: 44px; }
+  .bar { grid-template-columns: minmax(0, 8.5rem) 1fr 3.6rem; gap: 8px; }
+  .place .v { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar .f { transition: none; } }
+</style>
+<style>body { margin: 0; }</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Meetup · 22 Nov 2026 · 26 groups</span>
+    <h1>The C. G. Jung Helpdesk among the Jung groups on Meetup</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section aria-labelledby="h-place">
+    <div class="head"><div><span class="eyebrow">C. G. Jung Helpdesk</span><h2 id="h-place">Where the Helpdesk stands</h2></div></div>
+    <div class="places" id="places"></div>
+  </section>
+
+  <section aria-labelledby="h-rank">
+    <div class="head">
+      <div><span class="eyebrow">Ranking</span><h2 id="h-rank">All 26 groups side by side</h2></div>
+      <div class="seg" id="seg" role="group" aria-label="Measure"></div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <p class="note" id="rank-note"></p>
+  </section>
+
+  <section aria-labelledby="h-table">
+    <div class="head">
+      <div><span class="eyebrow">Every group</span><h2 id="h-table">The full table</h2></div>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="filters">
+      <label for="q">Search groups</label>
+      <input id="q" type="search" placeholder="Search by name or city">
+      <label for="country">Country</label>
+      <select id="country"><option value="">All countries</option></select>
+      <label for="act">Activity</label>
+      <select id="act">
+        <option value="">Active and dormant</option>
+        <option value="active">Active in the last 12 months</option>
+        <option value="dormant">No event in 12 months</option>
+      </select>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const DATA = {"asOf":"2026-11-22","searched":11395,"mentions":82,"groups":[{"u":"cgjunghelpdesk","name":"C. G. Jung Helpdesk","city":"Berlin","country":"DE","founded":"2022-01-13","members":3726,"rating":4.82,"ratings":567,"events":16,"going":95.6,"last":"2026-11-11","upcoming":3,"pastTotal":104,"online":16,"spark":[75,86,94,41,145,81,32,112,159,67,116,117,64,68,182,91],"url":"https://www.meetup.com/cgjunghelpdesk"},{"u":"Brighton-Jungian-Psychology-Meetup","name":"Brighton Jungian Psychology Meetup","city":"Brighton","country":"GB","founded":"2018-11-13","members":1359,"rating":4.63,"ratings":233,"events":10,"going":25.3,"last":"2026-10-20","upcoming":1,"pastTotal":56,"online":0,"spark":[27,21,20,28,26,24,20,32,33,22],"url":"https://www.meetup.com/Brighton-Jungian-Psychology-Meetup"},{"u":"carljung-27","name":"carl Jung & transpersonal/depth/existential psychologies","city":"Woodside","country":"US","founded":"2007-03-06","members":1285,"rating":4.86,"ratings":1031,"events":35,"going":11.4,"last":"2026-11-19","upcoming":5,"pastTotal":549,"online":24,"spark":[33,20,21,8,4,20,8,21,4,16,11,5,10,8,3,8,6,17,8,8,21,6,17,18,14,10,10,4,4,3,7,14,2,4,27],"url":"https://www.meetup.com/carljung-27"},{"u":"jungutah","name":"The Jung Society of Utah","city":"Midvale","country":"US","founded":"2015-05-09","members":1272,"rating":4.73,"ratings":71,"events":8,"going":2.1,"last":"2026-11-14","upcoming":0,"pastTotal":81,"online":0,"spark":[1,1,2,1,2,1,6,3],"url":"https://www.meetup.com/jungutah"},{"u":"C-G-Jung-Society-of-Melbourne-Inc","name":"C G Jung Society of Melbourne Inc","city":"Melbourne","country":"AU","founded":"2015-02-10","members":1100,"rating":4.54,"ratings":231,"events":12,"going":3.8,"last":"2026-11-20","upcoming":0,"pastTotal":341,"online":7,"spark":[8,2,2,2,4,5,4,1,5,3,4,5],"url":"https://www.meetup.com/C-G-Jung-Society-of-Melbourne-Inc"},{"u":"Jung-Society-of-WA","name":"Jung Society of WA","city":"Perth","country":"AU","founded":"2015-08-29","members":1002,"rating":4.56,"ratings":93,"events":16,"going":2.9,"last":"2026-10-04","upcoming":0,"pastTotal":144,"online":0,"spark":[7,2,2,1,7,2,9,1,4,1,1,4,1,3,1,1],"url":"https://www.meetup.com/Jung-Society-of-WA"},{"u":"CarlJungandDepthPsychology","name":"Carl Jung and Depth Psychology","city":"Asheville","country":"US","founded":"2013-09-07","members":810,"rating":4.76,"ratings":417,"events":11,"going":15.9,"last":"2026-10-25","upcoming":1,"pastTotal":146,"online":0,"spark":[30,5,12,13,28,20,8,15,19,11,14],"url":"https://www.meetup.com/CarlJungandDepthPsychology"},{"u":"Phoenix-Friends-of-CG-Jung","name":"Phoenix Friends of CG Jung","city":"Phoenix","country":"US","founded":"2013-12-27","members":756,"rating":4.72,"ratings":162,"events":13,"going":9.5,"last":"2026-11-07","upcoming":1,"pastTotal":191,"online":0,"spark":[8,9,1,19,4,16,1,11,9,13,15,6,11],"url":"https://www.meetup.com/Phoenix-Friends-of-CG-Jung"},{"u":"Welcome-to-Oregon-Friends-of-Jung","name":"Welcome to Oregon Friends of Jung!","city":"Portland","country":"US","founded":"2016-03-10","members":632,"rating":4.88,"ratings":17,"events":0,"going":0.0,"last":"2024-12-07","upcoming":0,"pastTotal":88,"online":0,"spark":[],"url":"https://www.meetup.com/Welcome-to-Oregon-Friends-of-Jung"},{"u":"jungdc","name":"The DC Carl Jung Meetup Group","city":"Washington","country":"US","founded":"2007-01-28","members":592,"rating":4.78,"ratings":49,"events":5,"going":1.0,"last":"2026-05-03","upcoming":0,"pastTotal":348,"online":1,"spark":[1,1,1,1,1],"url":"https://www.meetup.com/jungdc"},{"u":"pittsburgh-jung-group","name":"The Pittsburgh Jung Group","city":"Pittsburgh","country":"US","founded":"2016-06-07","members":380,"rating":4.79,"ratings":61,"events":0,"going":0.0,"last":"2023-09-15","upcoming":0,"pastTotal":63,"online":0,"spark":[],"url":"https://www.meetup.com/pittsburgh-jung-group"},{"u":"jungnc","name":"Carl G. Jung Society of the Triangle","city":"Chapel Hill","country":"US","founded":"2012-08-11","members":186,"rating":4.45,"ratings":58,"events":4,"going":1.0,"last":"2026-04-25","upcoming":0,"pastTotal":141,"online":0,"spark":[1,1,1,1],"url":"https://www.meetup.com/jungnc"},{"u":"hickory-jungian-psychology-meetup-group","name":"Hickory Jungian Psychology Meetup Group","city":"Hickory","country":"US","founded":"2025-10-09","members":179,"rating":5.0,"ratings":4,"events":6,"going":6.2,"last":"2026-07-13","upcoming":0,"pastTotal":6,"online":0,"spark":[6,8,4,6,7,6],"url":"https://www.meetup.com/hickory-jungian-psychology-meetup-group"},{"u":"meetup-group-nvukbwow","name":"Southern Arizona Friends of Jung","city":"Tucson","country":"US","founded":"2023-01-02","members":179,"rating":5.0,"ratings":8,"events":6,"going":5.0,"last":"2026-11-11","upcoming":0,"pastTotal":29,"online":1,"spark":[4,5,4,9,3,5],"url":"https://www.meetup.com/meetup-group-nvukbwow"},{"u":"groupe-de-psychologie-selon-jung-de-lille","name":"Psychologie Jungienne et EMI \u2013 Groupe Th\u00eata de Lille","city":"Lille","country":"FR","founded":"2025-06-18","members":170,"rating":4.8,"ratings":5,"events":4,"going":1.0,"last":"2026-04-12","upcoming":0,"pastTotal":13,"online":4,"spark":[1,1,1,1],"url":"https://www.meetup.com/groupe-de-psychologie-selon-jung-de-lille"},{"u":"c-g-jung-frankfurt-meetup","name":"C. G. Jung Frankfurt Meetup","city":"Frankfurt","country":"DE","founded":"2024-11-26","members":132,"rating":4.91,"ratings":11,"events":9,"going":3.9,"last":"2026-10-27","upcoming":0,"pastTotal":15,"online":4,"spark":[5,3,3,6,6,5,2,3,2],"url":"https://www.meetup.com/c-g-jung-frankfurt-meetup"},{"u":"new-orleans-jungian-and-psychoanalytic-discussion-meetup","name":"Friends of the C.G. Jung Society of New Orleans","city":"New Orleans","country":"US","founded":"2025-04-23","members":98,"rating":4.91,"ratings":11,"events":14,"going":3.1,"last":"2026-11-14","upcoming":0,"pastTotal":23,"online":3,"spark":[5,1,1,2,3,5,1,4,8,1,3,3,3,4],"url":"https://www.meetup.com/new-orleans-jungian-and-psychoanalytic-discussion-meetup"},{"u":"jungian-studies-meeting-group-logos-eros","name":"Jungian Typology Meeting Group - Logos & Eros","city":"Brussels","country":"BE","founded":"2026-06-17","members":96,"rating":5.0,"ratings":17,"events":7,"going":8.4,"last":"2026-11-20","upcoming":0,"pastTotal":7,"online":0,"spark":[5,8,7,7,14,12,6],"url":"https://www.meetup.com/jungian-studies-meeting-group-logos-eros"},{"u":"jung-society-of-st-louis","name":"CG Jung Society of St. Louis","city":"Saint Louis","country":"US","founded":"2024-04-02","members":79,"rating":5.0,"ratings":2,"events":1,"going":3.0,"last":"2026-01-25","upcoming":0,"pastTotal":12,"online":0,"spark":[3],"url":"https://www.meetup.com/jung-society-of-st-louis"},{"u":"Foothill-Friends-of-Jung","name":"Foothill Friends of Jung","city":"Auburn","country":"US","founded":"2019-09-10","members":75,"rating":4.38,"ratings":8,"events":2,"going":2.0,"last":"2026-10-07","upcoming":0,"pastTotal":12,"online":0,"spark":[2,2],"url":"https://www.meetup.com/Foothill-Friends-of-Jung"},{"u":"Jungian-Psychology-Astrology","name":"Jungian Psychology & Astrology","city":"Trabuco Canyon","country":"US","founded":"2020-07-31","members":53,"rating":0.0,"ratings":0,"events":0,"going":0.0,"last":"","upcoming":0,"pastTotal":0,"online":0,"spark":[],"url":"https://www.meetup.com/Jungian-Psychology-Astrology"},{"u":"carl-jungs-reading-room","name":"Jung and the Restless","city":"Minneapolis","country":"US","founded":"2026-09-28","members":31,"rating":4.5,"ratings":2,"events":1,"going":7.0,"last":"2026-10-27","upcoming":1,"pastTotal":1,"online":0,"spark":[7],"url":"https://www.meetup.com/carl-jungs-reading-room"},{"u":"nevada-city-jungian-psychology-students","name":"Nevada City Jungian Psychology Students","city":"Nevada City","country":"US","founded":"2026-01-19","members":27,"rating":0.0,"ratings":0,"events":3,"going":3.0,"last":"2026-10-29","upcoming":1,"pastTotal":3,"online":0,"spark":[4,3,2],"url":"https://www.meetup.com/nevada-city-jungian-psychology-students"},{"u":"analytical-psychology-society-of-western-new-york","name":"Analytical Psychology Society of Western New York","city":"Buffalo","country":"US","founded":"2026-07-16","members":20,"rating":0.0,"ratings":0,"events":3,"going":2.0,"last":"2026-10-01","upcoming":0,"pastTotal":3,"online":0,"spark":[1,4,1],"url":"https://www.meetup.com/analytical-psychology-society-of-western-new-york"},{"u":"christianity-sacred-plants-and-jung","name":"Christ, Sacred Plants and Jung","city":"Melbourne","country":"AU","founded":"2026-09-16","members":12,"rating":0.0,"ratings":0,"events":0,"going":0.0,"last":"","upcoming":0,"pastTotal":0,"online":0,"spark":[],"url":"https://www.meetup.com/christianity-sacred-plants-and-jung"},{"u":"atlanta-jungian-psychology-meetup-group","name":"Atlanta Jungian psychology Meetup Group","city":"Atlanta","country":"US","founded":"2026-09-17","members":9,"rating":0.0,"ratings":0,"events":2,"going":3.0,"last":"2026-10-01","upcoming":0,"pastTotal":2,"online":0,"spark":[4,2],"url":"https://www.meetup.com/atlanta-jungian-psychology-meetup-group"}]};
+const ME = "cgjunghelpdesk";
+const G = DATA.groups;
+const AS_OF = new Date(DATA.asOf + "T12:00:00Z");
+const fmt = n => n.toLocaleString("en-US");
+const fmtDate = s => s ? new Date(s + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "none";
+const days = s => s ? Math.round((AS_OF - new Date(s + "T12:00:00Z")) / 864e5) : Infinity;
+const COUNTRY = { US: "United States", GB: "United Kingdom", AU: "Australia", DE: "Germany", FR: "France", BE: "Belgium" };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function state(g) {
+  if (g.events === 0) return { key: "quiet", label: g.last ? "Quiet this year" : "No events yet", cls: "dim" };
+  return { key: "active", label: "Active", cls: "ok" };
+}
+G.forEach(g => g.state = state(g));
+const me = G.find(g => g.u === ME);
+const others = G.filter(g => g.u !== ME);
+
+document.getElementById("lede").textContent =
+  `Meetup's search returned ${fmt(DATA.searched)} groups around 88 cities worldwide. ${DATA.mentions} mention Jung; ` +
+  `these ${G.length} have Jung as their subject. ${G.filter(g => g.events > 0).length} held an event in the last 12 months.`;
+
+/* Ranks: 1 + how many groups score strictly higher, so ties share a place. */
+function place(list, key) {
+  const v = me[key];
+  const p = 1 + list.filter(g => g[key] > v).length;
+  const tied = list.filter(g => g[key] === v).length > 1;
+  return (tied ? "joint " : "") + ordinal(p);
+}
+function ordinal(n) { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+function best(list, key) { return list.filter(g => g.u !== ME).sort((a, b) => b[key] - a[key])[0]; }
+const rated = G.filter(g => g.ratings >= 20);
+
+const MEASURES = [
+  { key: "members", label: "Members", short: "Members", f: v => fmt(v), list: G },
+  { key: "going", label: "Going per event", short: "Going / event", f: v => v.toFixed(1), list: G, sub: "average, last 12 months" },
+  { key: "events", label: "Events in 12 months", short: "Events", f: v => fmt(v), list: G },
+  { key: "ratings", label: "Ratings received", short: "Ratings", f: v => fmt(v), list: G },
+  { key: "rating", label: "Average rating", short: "Rating", f: v => v ? v.toFixed(2) : "none", list: rated, sub: "groups with 20+ ratings" },
+];
+
+document.getElementById("places").innerHTML = MEASURES.map(m => {
+  const b = best(m.list, m.key);
+  return `<div class="place">
+    <span class="eyebrow">${m.label}</span>
+    <span class="v">${m.f(me[m.key])}</span>
+    <span class="rank">${place(m.list, m.key)} of ${m.list.length}${m.sub ? " · " + m.sub : ""}</span>
+    <span class="vs">Best of the others: ${esc(b.name.length > 34 ? b.city : b.name)}, ${m.f(b[m.key])}</span>
+  </div>`;
+}).join("");
+
+/* Bar ranking */
+let measure = "members";
+try { measure = localStorage.getItem("jg-measure") || measure; } catch (e) {}
+if (!MEASURES.some(m => m.key === measure)) measure = "members";
+const seg = document.getElementById("seg");
+seg.innerHTML = MEASURES.map(m => `<button type="button" data-k="${m.key}">${m.short}</button>`).join("");
+seg.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  measure = b.dataset.k; try { localStorage.setItem("jg-measure", measure); } catch (e) {}
+  drawBars();
+});
+function drawBars() {
+  const m = MEASURES.find(x => x.key === measure);
+  seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === measure));
+  const list = [...m.list].sort((a, b) => b[m.key] - a[m.key]);
+  const max = Math.max(...list.map(g => g[m.key])) || 1;
+  document.getElementById("bars").innerHTML = list.map(g => `
+    <div class="bar${g.u === ME ? " me" : ""}">
+      <span class="n" title="${esc(g.name)}">${esc(g.name)}</span>
+      <span class="t"><span class="f" style="width:${(g[m.key] / max * 100).toFixed(1)}%"></span></span>
+      <span class="v">${m.f(g[m.key])}</span>
+    </div>`).join("");
+  document.getElementById("rank-note").textContent = m.key === "rating"
+    ? `Only the ${rated.length} groups with at least 20 ratings; smaller groups score up to 5.0 on a handful of ratings.`
+    : m.key === "going" ? "People who said they were going, averaged over each group's events in the 12 months to 22 Nov 2026." : "";
+}
+drawBars();
+
+/* Table */
+const COLS = [
+  { k: "name", label: "Group", cls: "" },
+  { k: "members", label: "Members", cls: "r" },
+  { k: "going", label: "Going / event", cls: "r" },
+  { k: "events", label: "Events 12 mo", cls: "r" },
+  { k: "spark", label: "Going per event, 12 mo", cls: "", nosort: true },
+  { k: "rating", label: "Rating", cls: "r" },
+  { k: "ratings", label: "Ratings", cls: "r" },
+  { k: "last", label: "Last event", cls: "" },
+  { k: "state", label: "Status", cls: "" },
+];
+let sort = { k: "members", dir: -1 };
+const thead = document.getElementById("thead");
+thead.innerHTML = COLS.map(c => c.nosort
+  ? `<th class="${c.cls}"><button type="button" tabindex="-1" style="cursor:default">${c.label}</button></th>`
+  : `<th class="${c.cls}" data-k="${c.k}"><button type="button">${c.label}</button></th>`).join("");
+thead.addEventListener("click", e => {
+  const th = e.target.closest("th[data-k]"); if (!th) return;
+  const k = th.dataset.k;
+  sort = sort.k === k ? { k, dir: -sort.dir } : { k, dir: (k === "name" || k === "state") ? 1 : -1 };
+  drawTable();
+});
+const countrySel = document.getElementById("country");
+[...new Set(G.map(g => g.country))].sort((a, b) => G.filter(g => g.country === b).length - G.filter(g => g.country === a).length)
+  .forEach(c => countrySel.insertAdjacentHTML("beforeend", `<option value="${c}">${COUNTRY[c] || c} (${G.filter(g => g.country === c).length})</option>`));
+["q", "country", "act"].forEach(id => document.getElementById(id).addEventListener("input", drawTable));
+
+function spark(vals) {
+  const w = 120, h = 26;
+  if (!vals.length) return `<svg class="spark" width="${w}" height="${h}" aria-hidden="true"><line x1="0" y1="${h - 2}" x2="${w}" y2="${h - 2}" stroke="var(--line)" stroke-dasharray="2 3"/></svg>`;
+  const max = Math.max(...vals, 1), step = vals.length > 1 ? (w - 4) / (vals.length - 1) : 0;
+  const pts = vals.map((v, i) => [2 + i * step, h - 2 - (v / max) * (h - 6)]);
+  const line = pts.map(p => p.map(n => n.toFixed(1)).join(",")).join(" ");
+  const last = pts[pts.length - 1];
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${vals.length} events, most ${max} going">
+    <polyline points="2,${h - 2} ${line} ${last[0].toFixed(1)},${h - 2}" fill="var(--muted)" stroke="none"/>
+    <polyline points="${line}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.2" fill="currentColor"/></svg>`;
+}
+function drawTable() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const c = countrySel.value, a = document.getElementById("act").value;
+  let rows = G.filter(g =>
+    (!q || (g.name + " " + g.city).toLowerCase().includes(q)) &&
+    (!c || g.country === c) &&
+    (!a || (a === "active" ? g.events > 0 : g.events === 0)));
+  const val = g => sort.k === "state" ? g.state.label : sort.k === "name" ? g.name.toLowerCase() : sort.k === "last" ? (g.last || "") : g[sort.k];
+  rows.sort((x, y) => { const p = val(x), r = val(y); return (p < r ? -1 : p > r ? 1 : 0) * sort.dir; });
+  thead.querySelectorAll("th[data-k]").forEach(th => th.dataset.k === sort.k ? th.setAttribute("aria-sort", sort.dir > 0 ? "ascending" : "descending") : th.removeAttribute("aria-sort"));
+  document.getElementById("count").textContent = `${rows.length} of ${G.length} shown`;
+  document.getElementById("tbody").innerHTML = rows.length ? rows.map(g => `
+    <tr class="${g.u === ME ? "me" : ""}">
+      <td class="g"><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a><span class="c">${esc(g.city)}, ${esc(COUNTRY[g.country] || g.country)} · since ${g.founded.slice(0, 4)}</span></td>
+      <td class="r">${fmt(g.members)}</td>
+      <td class="r">${g.events ? g.going.toFixed(1) : "–"}</td>
+      <td class="r">${g.events}</td>
+      <td style="color:${g.u === ME ? "var(--brass)" : "var(--ink-soft)"}">${spark(g.spark)}</td>
+      <td class="r">${g.ratings ? g.rating.toFixed(2) : "–"}</td>
+      <td class="r">${fmt(g.ratings)}</td>
+      <td>${fmtDate(g.last)}</td>
+      <td><div class="chips">${g.u === ME ? '<span class="pill me">The Helpdesk</span>' : `<span class="pill ${g.state.cls}">${g.state.label}</span>`}</div></td>
+    </tr>`).join("") : `<tr><td colspan="${COLS.length}" class="empty">No group matches. Clear the search or pick another filter.</td></tr>`;
+}
+drawTable();
+
+document.getElementById("foot").innerHTML = `
+  <p>Source: Meetup's group search and each group's public numbers, read on 22 Nov 2026. Searches for "jung", "jungian" and "depth psychology" within 100 miles of 88 cities. Groups beyond that radius, or whose name does not say Jung, are not in the list.</p>
+  <p>Going counts are people who said they were going, not people who came. Ratings are each group's own total on Meetup.</p>`;
+</script>
+</body>
+</html>
