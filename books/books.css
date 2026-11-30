@@ -1,0 +1,32 @@
+/* The /books pages. Tokens come from /site.css. */
+.books { max-width:1120px; margin:0 auto; padding:32px 24px 72px; }
+.books h1 { font-size:clamp(34px,5vw,52px); }
+.books .lede { margin-top:14px; font-size:18px; }
+.books .disclosure { margin-top:14px; font-size:14px; color:var(--ink); }
+.tabs { display:flex; flex-wrap:wrap; gap:8px; margin-top:28px; border-bottom:1px solid var(--line); padding-bottom:18px; }
+.tabs a, .jumps a { display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border:1px solid var(--line); border-radius:999px; color:var(--soft); text-decoration:none; font-size:14px; }
+.tabs a[aria-current] { background:var(--brass); border-color:var(--brass); color:var(--on-brass); font-weight:600; }
+.jumps { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+.jumps a:hover, .tabs a:not([aria-current]):hover { color:var(--ink); border-color:var(--faint); }
+.books .fine { max-width:70ch; }
+.books section { margin-top:56px; scroll-margin-top:20px; }
+.books h2 { font-size:clamp(24px,3vw,32px); }
+.books .intro { margin-top:10px; }
+.shelf { list-style:none; margin:22px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); gap:14px; }
+.book { display:flex; flex-direction:column; gap:8px; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 20px; }
+.book p { font-size:15px; }
+.book .vol { font:11px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--brass); }
+.book .by { color:var(--ink); font-size:14px; }
+.book .stock { font-size:13px; color:var(--faint); }
+.book .links { display:flex; flex-wrap:wrap; gap:0 18px; margin-top:auto; padding-top:4px; }
+.book .links a { display:inline-flex; align-items:center; min-height:44px; font-size:14px; }
+.prose { max-width:68ch; }
+.prose h2 { margin-top:44px; }
+.prose p { margin-top:14px; }
+/* Phones: the section buttons become one row to swipe, and "About the app" stays. */
+@media (max-width:640px) {
+  .jumps { flex-wrap:nowrap; overflow-x:auto; margin-right:-24px; padding-right:24px; }
+  .jumps a { flex:none; }
+  .tabs a { padding:0 13px; }
+  .top nav a.to-app { display:inline; }
+}

@@ -8,6 +8,10 @@ The Jung Helpdesk app's website.
 - `/e/NNN` (optionally `?t=seconds`) — one page per episode. Opens the episode
   in the app via universal links; everyone else sees the episode and the app
   pitch. Regenerate after a new episode: `python3 tools/build_episodes.py`
+- `/books/` — Jung's books, books about him and a reading guide. Generated; do
+  not edit the HTML by hand. The builder and the text live in the private app
+  repository (`tools/web/build_books.py`), which also holds the Amazon tag
+  setting (empty for now).
 - `/privacy.html`, `/support.html` — linked from the App Store listing.
 - `/.well-known/apple-app-site-association` tells iOS the app may claim the
   `/e/` links. Don't rename or move it.
