@@ -31,6 +31,11 @@
       <p class="meta">02 Jun 2024 · 33 min<span id="moment"></span></p>
     </div>
   </div>
+  <div class="ep-player">
+    <button class="btn" type="button" id="play-from" hidden></button>
+    <audio id="player" controls preload="none" src="https://audio4.redcircle.com/episodes/cb53a3e1-439f-402c-ba12-03ac4304bb9d/stream.mp3">Your browser cannot play audio here. Use one of the podcast apps below.</audio>
+    <p class="fine">The audio comes from RedCircle, which hosts the podcast, once you press play. <a href="/privacy.html#listening">Privacy</a></p>
+  </div>
   <p class="ep-sum">“If the conscious attitude is too infantile, too immature, an old woman appears as a compensating figure. And the old wise man always appears when one is too foolish. Then the moment one becomes mature and reasonable in one&#x27;s attitude, infantile figures turn up in the dreams, the puer aeternus motif, for instance. You see, when one is old in one&#x27;s consciousness, perhaps too reasonable, too adapted, too considerate…</p>
   <div class="cta-row">
     <a class="btn ghost" href="https://podcasts.apple.com/podcast/id1649020592">Apple Podcasts</a>
@@ -63,7 +68,21 @@
   if (t > 0) {
     const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
     const clock = (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
-    document.getElementById("moment").textContent = " · shared at " + clock;
+    document.getElementById("moment").textContent = " · starts at " + clock;
+    // Times are in the audio as delivered, with the inserts, the same as in the app.
+    const player = document.getElementById("player"), button = document.getElementById("play-from");
+    player.currentTime = t;  // before loading, this is where playback will start
+    let placed = false;      // some browsers drop that, so set it again once the length is known
+    player.addEventListener("loadedmetadata", () => {
+      if (!placed && Math.abs(player.currentTime - t) > 1) player.currentTime = t;
+      placed = true;
+    }, { once: true });
+    button.textContent = "Play from " + clock;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      player.currentTime = t;
+      player.play().catch(() => {});  // the controls below stay usable if the browser refuses
+    });
   }
 </script>
 </body>

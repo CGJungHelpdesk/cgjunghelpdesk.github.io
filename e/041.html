@@ -31,7 +31,12 @@
       <p class="meta">24 Nov 2024 · 30 min<span id="moment"></span></p>
     </div>
   </div>
-  <p class="ep-sum">„Real is, what has an effect“ - C.G. Jung Jung‘s approach to therapy followed a basic principle: To meet the patient where they are. Reality is something incredibly subjective that can shape and transform just as we do. The Helpdesk-App: https://cgjunghelpdesk.github.io Video Recordings: https://cgjunghelpdesk.gumroad.com Meetup: https://www.meetup.com/cgjunghelpdesk Daily Jung Quotes: https://t.me/cgjunghelpdesk…</p>
+  <div class="ep-player">
+    <button class="btn" type="button" id="play-from" hidden></button>
+    <audio id="player" controls preload="none" src="https://audio4.redcircle.com/episodes/a4c19b91-7cbf-4d47-befa-48d36b672050/stream.mp3">Your browser cannot play audio here. Use one of the podcast apps below.</audio>
+    <p class="fine">The audio comes from RedCircle, which hosts the podcast, once you press play. <a href="/privacy.html#listening">Privacy</a></p>
+  </div>
+  <p class="ep-sum">„Real is, what has an effect“ - C.G. Jung Jung‘s approach to therapy followed a basic principle: To meet the patient where they are. Reality is something incredibly subjective that can shape and transform just as we do. The Helpdesk-App: https://cgjunghelpdesk.github.io Video recordings: https://cgjunghelpdesk.gumroad.com Meetup: https://www.meetup.com/cgjunghelpdesk Daily Jung Quotes: https://t.me/cgjunghelpdesk…</p>
   <div class="cta-row">
     <a class="btn ghost" href="https://podcasts.apple.com/podcast/id1649020592">Apple Podcasts</a>
     <a class="btn ghost" href="https://open.spotify.com/show/1J6ttKWPlVkyOfUCtwyQo2">Spotify</a>
@@ -63,7 +68,21 @@
   if (t > 0) {
     const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
     const clock = (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
-    document.getElementById("moment").textContent = " · shared at " + clock;
+    document.getElementById("moment").textContent = " · starts at " + clock;
+    // Times are in the audio as delivered, with the inserts, the same as in the app.
+    const player = document.getElementById("player"), button = document.getElementById("play-from");
+    player.currentTime = t;  // before loading, this is where playback will start
+    let placed = false;      // some browsers drop that, so set it again once the length is known
+    player.addEventListener("loadedmetadata", () => {
+      if (!placed && Math.abs(player.currentTime - t) > 1) player.currentTime = t;
+      placed = true;
+    }, { once: true });
+    button.textContent = "Play from " + clock;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      player.currentTime = t;
+      player.play().catch(() => {});  // the controls below stay usable if the browser refuses
+    });
   }
 </script>
 </body>

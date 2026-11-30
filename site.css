@@ -129,3 +129,9 @@ em { color:var(--ink); font-style:normal; }
 @media (max-width:640px) { .ep-card { flex-direction:column; align-items:flex-start; } .ep-pitch { grid-template-columns:1fr; } .ep-pitch .phone { margin:0 auto; } }
 
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* Episode page player */
+.ep-player { display:flex; flex-direction:column; align-items:flex-start; gap:12px; margin-top:20px; }
+.ep-player audio { width:100%; }
+.ep-player .btn { border:0; cursor:pointer; font-family:var(--body); }
+.ep-player .fine { margin-top:0; }
