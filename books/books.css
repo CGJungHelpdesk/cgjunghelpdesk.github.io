@@ -75,3 +75,12 @@
 .one .caution { margin-top:16px; font-size:14px; color:#E0907A; }
 .one h1 { overflow-wrap:break-word; }
 @media (max-width:640px) { .cover.long .placeholder b { font-size:13px; } }
+
+/* Search field on the book lists */
+.finder { margin-top:20px; max-width:480px; }
+.finder label { display:block; font-size:14px; color:var(--soft); margin-bottom:6px; }
+.finder input { box-sizing:border-box; width:100%; min-height:44px; padding:0 16px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:16px var(--body); }
+.finder input:focus-visible { outline:2px solid var(--brass); outline-offset:3px; }
+.finder input::placeholder { color:var(--faint); }
+.finder .status { margin-top:6px; min-height:1.4em; font-size:13px; color:var(--faint); }
+[hidden] { display:none !important; }
