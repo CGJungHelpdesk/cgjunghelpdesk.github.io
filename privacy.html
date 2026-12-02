@@ -38,64 +38,69 @@
 
   <p class="eyebrow">Jung Helpdesk · iPhone app</p>
   <h1>Privacy Policy</h1>
-  <p class="lede">The short version: everything about your listening stays on your iPhone and, if you leave iCloud sync on, in your own iCloud. The app has no accounts, no advertising and no tracking. A few anonymous counts reach us so we can see which topics people care about; nothing that identifies you.</p>
-  <p class="meta">Effective 28 November 2026 (replaces the version of 9 November 2026) · applies to the Jung Helpdesk app for iOS, the Android waitlist on this website, and tips and video purchases through Buy Me a Coffee and Gumroad</p>
+  <p class="lede">The short version: your listening stays on your iPhone and, if you leave iCloud sync on, in your own iCloud. The app has no accounts, no advertising and no tracking. It does send us counts: which topics people pick, which episodes they finish, and how often the app is used. Each count carries a hashed number for the install. It carries no name and no mail address. You cannot switch these counts off in the app.</p>
+  <p class="meta">Effective with app version 1.10.2 (replaces the version of 28 November 2026) · applies to the Jung Helpdesk app for iOS, the Android waitlist on this website, and tips and video purchases through Buy Me a Coffee and Gumroad</p>
 
   <h2>Who we are</h2>
   <p>The Jung Helpdesk app is a companion to the <em>C.G. Jung Helpdesk</em> podcast. It is published by Marcus Nieder, Ferdinandstr. 14, 12621 Berlin, Germany, who is the controller in the sense of the GDPR for the little data described below. For anything about this policy, write to <a href="mailto:jung-helpdesk@mail.de">jung-helpdesk@mail.de</a>.</p>
   <p class="meta">Impressum (legal notice under § 5 DDG): <a href="/impressum.html">cgjunghelpdesk.github.io/impressum.html</a></p>
 
-  <h2>What stays on your phone</h2>
-  <p>The app keeps the following only in its own storage on your device. It is never uploaded anywhere by the app.</p>
+  <h2>What stays on your iPhone</h2>
   <ul>
-    <li>Where you are in each episode, which episodes you finished, and which you marked as played.</li>
-    <li>Episodes you hearted, the topics you picked, and the bookmarks and notes you keep.</li>
-    <li>Downloaded audio and transcripts for offline listening, and your settings (playback speed, intro trimming, notifications).</li>
+    <li>Where you are in each episode, what you finished, your hearts, your topics and your journeys.</li>
+    <li>Your bookmarks and the notes you write.</li>
+    <li>Downloaded audio, transcripts and your settings.</li>
   </ul>
   <div class="card">
-    <p><strong>Deleting the app deletes all of it.</strong> We keep no copy. If iCloud sync is on (it is, unless you switch it off under <em>Settings → Your data</em>), the same progress is stored in <em>your own</em> iCloud account, in the app's small key-value store, so your other iPhones and a reinstall pick it up. That store belongs to your Apple account; we have no access to it. You can also use <em>Save a copy</em>: it writes a file you own, to Files, iCloud Drive, AirDrop or mail. We never see that file either.</p>
+    <p><strong>We never see any of it.</strong> Deleting the app deletes it from the phone. It does not delete the iCloud copy (see below). You can also use <em>Save a copy</em>: it writes a file you own, to Files, iCloud Drive, AirDrop or mail. It holds your notes as readable text. We never see that file either.</p>
   </div>
+
+  <h3>Your own iCloud</h3>
+  <p>Sync is on by default. You can turn it off in <em>Settings → Your data</em>. The same progress, with your notes, goes into your own iCloud, so your other iPhones have it. It belongs to your Apple account and we have no access. Apple says this kind of storage is not end-to-end encrypted. If you would rather keep notes off iCloud, turn sync off.</p>
 
   <h2>What leaves your phone</h2>
 
-  <h3>1. Fetching the podcast itself</h3>
-  <p>Like every podcast app, this one downloads the feed, the audio and the transcripts from where the podcast hosts them. Those servers see your IP address and the app's name, the same as when you stream in any player.</p>
+  <h3>1. Fetching the podcast</h3>
+  <p>The app downloads the feed, audio and covers from RedCircle, the public catalog, glossary, word fixes, daily quotes, transcripts and word timings from our public GitHub repository, and the Meetup calendar from Meetup. Their servers see your IP address, as any website does. Each request names the app: "JungHelpdesk" and its version. That is how RedCircle counts plays. It carries nothing else about you.</p>
   <table>
     <tr><th>Service</th><th>What it delivers</th><th>Who runs it</th></tr>
-    <tr><td>RedCircle</td><td>The episode feed and the audio files</td><td>RedCircle Technologies, USA: <a href="https://redcircle.com/privacy">their policy</a></td></tr>
-    <tr><td>GitHub</td><td>The transcripts, the app's topic catalog, the glossary and the transcript word-fix list, all public files</td><td>GitHub, Inc.</td></tr>
+    <tr><td>RedCircle</td><td>The episode feed, the audio files and the artwork</td><td>RedCircle Technologies, USA: <a href="https://redcircle.com/privacy">their policy</a></td></tr>
+    <tr><td>GitHub</td><td>The transcripts and word timings, the app's topic catalog, the glossary, the transcript word-fix list and the daily quotes, all public files</td><td>GitHub, Inc.</td></tr>
     <tr><td>Meetup</td><td>The group's public event calendar, for the "next live evening" card</td><td>Meetup LLC</td></tr>
   </table>
-  <p>None of these requests carry anything about you beyond the connection itself. The app sends no account, no name and no device identifier.</p>
 
-  <h3>2. Anonymous usage signals</h3>
-  <p>To learn which topics and episodes matter to listeners, the app sends a handful of anonymous events to <strong>TelemetryDeck</strong>, an analytics service based in Germany that is built around not identifying people (<a href="https://telemetrydeck.com/privacy/">their policy</a>). Each event carries a hashed, salted identifier that cannot be turned back into your device or you. We cannot look up an individual person, and neither can TelemetryDeck.</p>
-  <p>The complete list of what is sent:</p>
+  <h3>2. What the app sends to us</h3>
+  <p>The app sends counts to <strong>TelemetryDeck</strong>, an analytics service in Germany (<a href="https://telemetrydeck.com/privacy/">their policy</a>). We use them to see what to keep, fix or cut. Here is the whole list.</p>
   <ul>
-    <li><strong>Topic picked</strong>: the topic's name, when you choose a topic, during onboarding or in Settings.</li>
-    <li><strong>Episode finished</strong>: the episode number.</li>
-    <li><strong>Journey finished</strong>: the journey's name.</li>
-    <li><strong>Search term</strong>: only a term you actually submit (Return), lowercased and cut at 40 characters. Text you type and abandon is never sent.</li>
-    <li><strong>Transcript correction</strong>: when you report a mistake in a transcript: the episode, the timestamp, the wrong word, and the correction you optionally typed. Please don't put personal details into that field; it is meant for a word or two.</li>
-    <li><strong>Tip given</strong>: that a tip or a supporter subscription went through. No amount, no identifier.</li>
+    <li><strong>A topic you added:</strong> the topic.</li>
+    <li><strong>An episode you finished:</strong> the episode number.</li>
+    <li><strong>A journey you finished:</strong> the topic.</li>
+    <li><strong>A search you submitted with Return:</strong> the words, in lowercase, cut at 40 characters. Text you typed and dropped is not sent.</li>
+    <li><strong>A transcript word you marked wrong:</strong> the episode, the second, and the word.</li>
+    <li><strong>That you opened the app,</strong> and that this install is new.</li>
+    <li><strong>With every count,</strong> the service adds a hashed install id, how often and how long you use the app and since when, the app version, your iPhone model, iOS version, language, region, time zone, screen size, text size, a few accessibility settings, and the day and hour.</li>
   </ul>
-  <p>That is everything. Not your listening positions, not your likes, not your downloads, not the time of day, not your location.</p>
-  <p>You can turn these signals off at any time: Settings, Your data, Share anonymous usage counts.</p>
+  <p>We do not send your name, your mail address, your notes, your positions in an episode, your hearts or your downloads. We read the counts only as totals. A number under five is not read as a person.</p>
+  <p>Because the counts carry a hashed install id, we do not call them anonymous. We cannot look up a person from it. We have not set up any way to do so.</p>
+  <p>There is no switch for this in the app. To stop it, delete the app. Counts already sent stay with us.</p>
 
-  <h3>3. Notifications</h3>
+  <h3>3. Only when you choose</h3>
+  <ul>
+    <li>A bug or idea mail from your own mail app. It carries your address and what you write. Delete anything you would rather not send.</li>
+    <li>A copy of your progress that you save or share. It holds your notes as readable text.</li>
+    <li>Apple's diagnostic reports, if you share them, and crash logs if you allowed Apple to share them with developers. The app has no crash-reporting service.</li>
+    <li>Links you tap (the helpline directory, the book page of the daily quote) open in your browser. The app sends nothing; the site sees what any visit shows.</li>
+  </ul>
+
+  <h3>4. Notifications</h3>
   <p>If you turn on new-episode notifications, iOS wakes the app now and then, the app checks the feed itself and shows a local notification. There is no push server and no token sent anywhere. You can switch it off in the app or in iOS Settings at any time.</p>
 
-  <h3>4. Crash reports</h3>
-  <p>The app uses no crash-reporting service. If you have allowed Apple to share diagnostics with developers, Apple may pass us anonymised crash logs under Apple's own terms.</p>
-
-  <h3>5. Tips and the supporter subscription</h3>
-  <p>If you tip the show or subscribe as a supporter, the purchase runs entirely through Apple's In-App Purchase. Apple handles the payment and knows who you are; we receive the proceeds and a count, never your name, address or card. Subscriptions are managed and cancelled in your Apple account settings. The app sends one anonymous signal that a tip happened, with no amount and no identifier.</p>
-
-  <h3>6. Siri, Shortcuts, widgets and CarPlay</h3>
+  <h3>5. Siri, Shortcuts, widgets and CarPlay</h3>
   <p>These are features of iOS that run on your device and talk to the app locally. Nothing about what you ask Siri, or what the widget shows, is sent to us.</p>
 
-  <h3>7. Meetup events</h3>
-  <p>The app fetches the group's public event calendar from meetup.com to show the next live evening. Meetup sees the request like any website visit; nothing about you is sent along. Adding an event to your calendar happens through the iOS calendar sheet and stays on your device.</p>
+  <h3>6. Tips</h3>
+  <p>Tipping is not offered in the app at the moment. If it comes back, this page changes first.</p>
+
 
   <h2 id="waitlist">The Android waitlist on this website</h2>
   <p>The app is coming to Android. If you leave your email address on this website to hear when it is out, this is what happens with it.</p>
@@ -129,26 +134,20 @@
     <li><strong>Questions or deletion:</strong> write to <a href="mailto:jung-helpdesk@mail.de">jung-helpdesk@mail.de</a>. What the platforms themselves keep is set out in their policies above.</li>
   </ul>
 
-  <h2>What we don't do</h2>
+  <h2>What we do not do</h2>
   <ul>
-    <li>No accounts, no sign-in, and the app collects no email address. The only email addresses we keep are those on the Android waitlist and those of people who tip or buy a video, both above.</li>
-    <li>No advertising, no advertising identifier, no tracking across apps or websites.</li>
-    <li>No selling or sharing of data with anyone. The anonymous counts above are used only to shape the podcast and the app.</li>
-    <li>No data from children knowingly; the app is not directed at children under 13.</li>
+    <li>No accounts, no sign-in, no advertising, no advertising identifier, no tracking across apps or websites.</li>
+    <li>No selling and no sharing of the counts with anyone.</li>
+    <li>The app collects no mail address. The ones we keep are the Android waitlist, tips and video purchases, described elsewhere on this page.</li>
+    <li>Not directed at children under 13.</li>
   </ul>
 
-  <h2>Legal basis and retention</h2>
-  <p>Where the GDPR applies, the anonymous usage signals rest on our legitimate interest in understanding how the app and podcast are used (Art. 6(1)(f)). Because the signals cannot be tied to a person, they are not personal data in our hands once received; TelemetryDeck keeps them in aggregated form. Everything else stays on your device for as long as you keep the app.</p>
+  <h2>Erasing</h2>
+  <p><em>Settings → Your data → Delete all my data</em> clears the phone: positions, bookmarks, notes, settings, downloads, caches, the widget's files, the Spotlight entries and your iCloud copy. It cannot take back counts already sent, files you saved elsewhere, or the data of another iPhone on the same iCloud (delete there too). Deleting the app alone leaves the iCloud copy.</p>
 
-  <h2>Your choices</h2>
-  <ul>
-    <li>Delete the app to remove every trace of your listening from the device.</li>
-    <li>Turn notifications off in the app or in iOS Settings.</li>
-    <li>Ask us anything about this policy at <a href="mailto:jung-helpdesk@mail.de">jung-helpdesk@mail.de</a>. For the app we hold nothing that identifies you, so we cannot retrieve or delete "your" records: there are none to find. The waitlist, tips and video purchases are the exceptions, and each section above says how to reach us about them.</li>
-  </ul>
+  <h2>Contact and changes</h2>
+  <p>Marcus Nieder, Ferdinandstr. 14, 12621 Berlin, Germany. <a href="mailto:jung-helpdesk@mail.de">jung-helpdesk@mail.de</a>. If the app starts to send something new, this page changes first and the date moves.</p>
 
-  <h2>Changes</h2>
-  <p>If the app ever starts collecting something new, this page changes first and the date at the top moves. The current app never sends more than what is listed here.</p>
 
   <footer>
     <a href="/">Home</a>
