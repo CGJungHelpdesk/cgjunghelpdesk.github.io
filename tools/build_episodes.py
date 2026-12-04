@@ -9,6 +9,8 @@ episode's own title and artwork) and pitches the app underneath.
 import html, re, sys, urllib.request
 from pathlib import Path
 
+import build_sitemap
+
 FEED = "https://feeds.redcircle.com/c1a3de7b-1b92-4c7f-8e36-8484721d29f4"
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://cgjunghelpdesk.github.io"
@@ -156,6 +158,7 @@ def main():
         (ROOT / "e" / f"{number}.html").write_text(page, encoding="utf-8")
         count += 1
     print(f"wrote {count} episode pages")
+    build_sitemap.main()
 
 if __name__ == "__main__":
     main()
