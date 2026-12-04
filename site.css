@@ -141,4 +141,5 @@ em { color:var(--ink); font-style:normal; }
 .ep-player { display:flex; flex-direction:column; align-items:flex-start; gap:12px; margin-top:20px; }
 .ep-player audio { width:100%; }
 .ep-player .btn { border:0; cursor:pointer; font-family:var(--body); }
+.ep-player .btn[hidden] { display:none; }
 .ep-player .fine { margin-top:0; }
