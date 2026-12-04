@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Personal Unconscious — C.G. Jung Helpdesk</title>
+<meta name="description" content="Psychic life starts with ourselves. But Jung saw much more in the psyche, of which we can perceive nothing until we have integrated from the unconscious which is us so that what is left is the world…">
+<link rel="canonical" href="https://cgjunghelpdesk.github.io/e/064">
+<meta property="og:title" content="On the Personal Unconscious — C.G. Jung Helpdesk">
+<meta property="og:description" content="Psychic life starts with ourselves. But Jung saw much more in the psyche, of which we can perceive nothing until we have integrated from the unconscious which is us so that what is left is the world…">
+<meta property="og:image" content="https://media.redcircle.com/images/2026/11/6/19/d1feea45-65b3-4778-9b6b-535db342dab5_azlyn-abdulla-i3sxxfbag9o-unsplash.jpg">
+<meta property="og:image:alt" content="Cover picture of episode 064, On the Personal Unconscious">
+<meta property="og:type" content="music.song">
+<meta property="og:url" content="https://cgjunghelpdesk.github.io/e/064">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#131110">
+<meta name="apple-itunes-app" content="app-id=6806770673, app-argument=https://cgjunghelpdesk.github.io/e/064">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&display=swap">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/img/icon.png" alt="" width="34" height="34"><span>Jung Helpdesk</span></a>
+  <nav><a href="/e/">All episodes</a><a class="nav-cta" href="https://apps.apple.com/app/jung-helpdesk/id6806770673">Download on the App Store</a></nav>
+</header>
+<main class="ep">
+  <div class="ep-card">
+    <img src="https://media.redcircle.com/images/2026/11/6/19/d1feea45-65b3-4778-9b6b-535db342dab5_azlyn-abdulla-i3sxxfbag9o-unsplash.jpg" alt="" width="132" height="132">
+    <div>
+      <p class="eyebrow">Episode 064</p>
+      <h1>On the Personal Unconscious</h1>
+      <p class="meta">07 Nov 2026 · 44 min<span id="moment"></span></p>
+    </div>
+  </div>
+  <div class="ep-player">
+    <button class="btn" type="button" id="play-from" hidden></button>
+    <audio id="player" controls preload="none" src="https://audio4.redcircle.com/episodes/254383d2-501b-4598-8ae2-1d93635c257e/stream.mp3">Your browser cannot play audio here. Use one of the podcast apps below.</audio>
+    <p class="fine">The audio comes from RedCircle, which hosts the podcast, once you press play. <a href="/privacy.html#listening">Privacy</a></p>
+  </div>
+  <p class="ep-sum">Pierce the veil of that sickly illusion and you step out of your narrow, stuffy personal corner into the wide realm of the collective psyche, into the healthy and natural matrix of the human mind, into the very primordial images from which the life-giving germs of the future have at all times sprung.&quot; - C.G. Jung Psychic life starts with ourselves. But Jung saw much more in the psyche, of which we can perceive…</p>
+  <div class="cta-row">
+    <a class="btn ghost" href="https://podcasts.apple.com/podcast/id1649020592">Apple Podcasts</a>
+    <a class="btn ghost" href="https://open.spotify.com/show/1J6ttKWPlVkyOfUCtwyQo2">Spotify</a>
+    <a class="btn ghost" href="https://redcircle.com/shows/c-g-jung-helpdesk">All podcast apps</a>
+  </div>
+
+  <section class="ep-pitch">
+    <div>
+      <p class="eyebrow">Shared from the Jung Helpdesk app</p>
+      <h2>This episode is one star on a map of sixty.</h2>
+      <p>The app turns the C.G. Jung Helpdesk podcast into curated journeys, a star map of every episode, and transcripts you can search. With the app installed, this link opens right at the shared moment.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://apps.apple.com/app/jung-helpdesk/id6806770673">Download on the App Store</a>
+        <a class="btn ghost" href="/">See the app</a>
+      </div>
+    </div>
+    <div class="phone"><img src="/img/08-map-selected.jpg" alt="The app's star map with one episode selected" width="660" height="1434" loading="lazy"></div>
+  </section>
+</main>
+<footer class="foot">
+  <span>© 2026 C.G. Jung Helpdesk</span>
+  <a href="/e/">All episodes</a>
+  <a href="/support.html">Support</a>
+  <a href="/privacy.html">Privacy</a>
+  <a href="/impressum.html">Impressum</a>
+</footer>
+<script src="/site.js"></script>
+<script>
+  const t = parseInt(new URLSearchParams(location.search).get("t"), 10);
+  if (t > 0) {
+    const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+    const clock = (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
+    document.getElementById("moment").textContent = " · starts at " + clock;
+    // Times are in the audio as delivered, with the inserts, the same as in the app.
+    const player = document.getElementById("player"), button = document.getElementById("play-from");
+    player.currentTime = t;  // before loading, this is where playback will start
+    let placed = false;      // some browsers drop that, so set it again once the length is known
+    player.addEventListener("loadedmetadata", () => {
+      if (!placed && Math.abs(player.currentTime - t) > 1) player.currentTime = t;
+      placed = true;
+    }, { once: true });
+    button.textContent = "Play from " + clock;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      player.currentTime = t;
+      player.play().catch(() => {});  // the controls below stay usable if the browser refuses
+    });
+  }
+</script>
+</body>
+</html>
