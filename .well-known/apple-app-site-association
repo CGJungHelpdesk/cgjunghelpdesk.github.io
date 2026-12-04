@@ -5,6 +5,7 @@
       {
         "appIDs": ["42V57LFDDL.com.cgjunghelpdesk.GuidedListening"],
         "components": [
+          { "/": "/e/", "exclude": true, "comment": "The list of all episodes stays in the browser" },
           { "/": "/e/*", "comment": "Episode links, optional ?t= seconds" }
         ]
       }

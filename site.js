@@ -1,8 +1,4 @@
 // ─────────────────────────────────────────────────────────────────────────
-// The one line to change when the app is live: paste the App Store link.
-// Example: "https://apps.apple.com/app/jung-helpdesk/id1234567890"
-const APP_STORE_URL = "https://apps.apple.com/app/jung-helpdesk/id6806770673";
-
 // The Android waitlist (MailerLite). Both numbers are in MailerLite's embed
 // code for the form: ".../jsonp/<ACCOUNT>/forms/<FORM>/subscribe".
 // Empty means the list is not connected yet and the form says so.
@@ -45,19 +41,6 @@ document.addEventListener("click", (event) => {
   const label = (el.getAttribute("aria-label") || el.textContent).replace(/\s+/g, " ").trim().slice(0, 60);
   countClick(target, label);
 }, true);
-
-for (const link of document.querySelectorAll("[data-store]")) {
-  if (APP_STORE_URL) {
-    link.href = APP_STORE_URL;
-    link.textContent = "Download on the App Store";
-  } else {
-    link.setAttribute("aria-disabled", "true");
-    link.removeAttribute("href");
-  }
-}
-for (const link of document.querySelectorAll(".nav-cta")) {
-  if (APP_STORE_URL) link.href = APP_STORE_URL;
-}
 
 // A quiet star field behind the hero, in the map's territory colours.
 const canvas = document.getElementById("sky");
