@@ -3,7 +3,7 @@
 
 Run from the repo root after pages change (build_episodes.py runs it for you):
     python3 tools/build_sitemap.py
-Pages marked noindex are left out. A page's date is its last commit, or now
+Pages marked noindex and Google's verification file are left out. A page's date is its last commit, or now
 when it is new or changed and not committed yet.
 """
 import re, subprocess
@@ -14,6 +14,8 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://cgjunghelpdesk.github.io"
 NOINDEX = re.compile(r'<meta\s+name="robots"\s+content="[^"]*noindex', re.I)
+
+VERIFICATION = re.compile(r"google[0-9a-f]{16}\.html")  # Search Console's file, not a page
 
 def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout
@@ -32,7 +34,8 @@ def changed(path):
 
 def main():
     files = sorted(set(git("ls-files", "--cached", "--others", "--exclude-standard", "*.html").split("\n")) - {""})
-    pages = [f for f in files if (ROOT / f).is_file() and not NOINDEX.search((ROOT / f).read_text(encoding="utf-8"))]
+    pages = [f for f in files if (ROOT / f).is_file() and not VERIFICATION.fullmatch(f)
+             and not NOINDEX.search((ROOT / f).read_text(encoding="utf-8"))]
     rows = "".join(
         f"  <url><loc>{escape(address(f))}</loc><lastmod>{changed(f)}</lastmod></url>\n" for f in pages)
     (ROOT / "sitemap.xml").write_text(
