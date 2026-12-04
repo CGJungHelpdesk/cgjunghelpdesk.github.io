@@ -6,6 +6,42 @@ const MAILERLITE_ACCOUNT = "2740905";
 const MAILERLITE_FORM = "202314437912167772";
 // ─────────────────────────────────────────────────────────────────────────
 
+// Counting page views and clicks with TelemetryDeck (privacy.html#visits).
+// No cookies, nothing stored in the browser. Never put typed text in here.
+const TELEMETRY_APP_ID = "BDA5954D-5535-41DE-ACB6-3D85309E170D";
+const TELEMETRY_NAMESPACE = "com.cgjunghelpdesk";
+function sendCount(extra = {}) {
+  try {
+    navigator.sendBeacon("https://nom.telemetrydeck.com/v3/w/", JSON.stringify({
+      appID: TELEMETRY_APP_ID,
+      namespace: TELEMETRY_NAMESPACE,
+      url: location.href,
+      referrer: document.referrer,
+      locale: navigator.language,
+      // Anything but the live site (this Mac, a preview) counts as a test.
+      isTestMode: String(location.hostname !== "cgjunghelpdesk.github.io"),
+      ...extra,
+    }));
+  } catch { /* counting must never break the page */ }
+}
+function countClick(target, label) {
+  sendCount({ type: "click", "Click.target": target, "Click.label": label });
+}
+sendCount(); // no type: a page view
+document.addEventListener("click", (event) => {
+  const el = event.target.closest("a, button");
+  // The episode player stays uncounted, as privacy.html#listening says.
+  if (!el || el.closest(".ep-player")) return;
+  const host = el.hostname || "";
+  let target = "other";
+  if (host === "apps.apple.com") target = "appstore";
+  else if (el.getAttribute("href")?.endsWith("#android") || el.closest("form#waitlist")) target = "waitlist";
+  else if (["podcasts.apple.com", "open.spotify.com", "linktr.ee", "www.youtube.com"].includes(host)
+           || (host === "redcircle.com" && el.pathname.startsWith("/shows/"))) target = "podcast";
+  const label = (el.getAttribute("aria-label") || el.textContent).replace(/\s+/g, " ").trim().slice(0, 60);
+  countClick(target, label);
+}, true);
+
 // A quiet star field behind the hero, in the map's territory colours.
 const canvas = document.getElementById("sky");
 if (canvas) {
@@ -59,7 +95,7 @@ if (canvas) {
 
 // Android waitlist: one email field, sent to MailerLite, which sends the
 // confirmation email itself (double opt-in). Nothing is stored on this site.
-const waitForm = document.getElementById("waitlist");
+const waitForm = document.querySelector("form#waitlist");
 if (waitForm) {
   const status = document.getElementById("wait-status");
   const input = document.getElementById("wait-email");
@@ -91,6 +127,7 @@ if (waitForm) {
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.success === false) throw new Error("rejected");
       waitForm.reset();
+      countClick("waitlist", "Signed up");
       say("Thank you. Check your inbox and confirm, then you're on the list.");
     } catch {
       say("That didn't go through. Please try again, or write to jung-helpdesk@mail.de.", true);
