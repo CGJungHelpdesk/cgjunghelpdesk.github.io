@@ -2,9 +2,9 @@
 
 The Jung Helpdesk app's website.
 
-- `/` — the landing page. **When the app is live, paste its App Store link into
-  the first line of `site.js`** (`APP_STORE_URL`); every "Coming soon" button on
-  every page becomes "Download on the App Store".
+- `/` — the landing page. The App Store link is written into the pages
+  themselves (`index.html`, and `STORE` in `tools/build_episodes.py`).
+- `/e/` — the list of all episodes, newest first; written by the same builder.
 - `/e/NNN` (optionally `?t=seconds`) — one page per episode. Opens the episode
   in the app via universal links; everyone else sees the episode and the app
   pitch. Regenerate after a new episode: `python3 tools/build_episodes.py`

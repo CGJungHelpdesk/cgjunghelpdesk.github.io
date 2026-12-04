@@ -122,6 +122,13 @@ em { color:var(--ink); font-style:normal; }
 .ep-card h1 { font-size:clamp(24px,4.4vw,32px); line-height:1.1; }
 .ep-card .meta { font:12px var(--mono); color:var(--faint); margin-top:8px; letter-spacing:.04em; }
 .ep-sum { margin-top:22px; }
+.ep .list-title { font-size:clamp(32px,5vw,44px); margin-bottom:12px; }
+.ep-list { list-style:none; margin:28px 0 0; padding:0; border-top:1px solid var(--line); }
+.ep-list a { display:flex; gap:18px; align-items:baseline; padding:14px 4px; border-bottom:1px solid var(--line); text-decoration:none; }
+.ep-list a:hover { background:var(--surface); }
+.ep-list .num { font:12px var(--mono); color:var(--brass); flex:none; }
+.ep-list .name { display:block; color:var(--ink); }
+.ep-list .meta { display:block; font:12px var(--mono); color:var(--faint); margin-top:3px; }
 .ep-pitch { margin-top:40px; padding-top:32px; border-top:1px solid var(--line); display:grid; grid-template-columns:1fr 200px; gap:32px; align-items:center; }
 .ep-pitch .phone { width:200px; border-radius:32px; padding:6px; }
 .ep-pitch .phone img { border-radius:26px; }
