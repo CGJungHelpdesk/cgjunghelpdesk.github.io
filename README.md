@@ -14,6 +14,7 @@ The Jung Helpdesk app's website.
   is blocked.
 - `google81a863a88f1f0c72.html` — proves the site's owner to Google Search
   Console. Don't rename, edit or delete it.
+- `BingSiteAuth.xml` — the same for Bing Webmaster Tools; keep it too.
 - `/books/` — Jung's books, books about him and a reading guide. Generated; do
   not edit the HTML by hand. The builder and the text live in the private app
   repository (`tools/web/build_books.py`), which also holds the Amazon tag
