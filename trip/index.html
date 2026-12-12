@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Jung trip: Küsnacht, Bollingen and around</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+body{margin:0;font:15px/1.45 -apple-system,system-ui,sans-serif;display:flex;height:100vh;color:#222}
+#side{width:420px;overflow:auto;padding:16px;box-sizing:border-box;border-right:1px solid #ddd}
+#map{flex:1}
+h1{font-size:19px;margin:0 0 4px} .sub{color:#666;font-size:13px;margin-bottom:12px}
+.day{font-weight:600;margin:16px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.stop{display:flex;gap:10px;padding:8px;border-radius:8px;cursor:pointer}
+.stop:hover{background:#f3f3f3}
+.n{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;text-align:center;line-height:26px;font-weight:600;font-size:13px}
+.stop b{display:block} .stop span{color:#444;font-size:13.5px} .stop i{display:block;color:#a05;font-size:12.5px;font-style:normal;margin-top:2px}
+.note{font-size:12.5px;color:#666;margin-top:16px}
+@media(max-width:800px){body{flex-direction:column-reverse}#side{width:auto;height:50vh}#map{height:50vh;flex:none}}
+</style></head><body>
+<div id="side"><h1>Jung trip: Küsnacht, Bollingen and around</h1>
+<div class="sub">Wed evening to Sun. Base: Zürich. Click a stop to see it on the map.</div><div id="list"></div>
+<div class="note">Pins for private sites (Bollingen Tower) are approximate. Opening hours and booking rules change: check each site before you go.</div></div>
+<div id="map"></div>
+<script>
+const C={0:'#555',1:'#c0392b',2:'#2471a3',3:'#1e8449',4:'#7d3c98'};
+const D={0:'Wed evening',1:'Thursday: Küsnacht',2:'Friday: Zürich, then Bollingen',3:'Saturday: one day trip (pick one)',4:'Sunday: leaving'};
+const S=[
+[0,'Zürich HB (base)',47.3779,8.5403,'Arrival point. Stay near the station: every other stop is a train, tram or boat from here.',''],
+[1,'Reformed Church Küsnacht, Jung\'s grave',47.3169,8.5836,'Jung and his family are buried at the church cemetery. A quiet first stop; S6/S7 from Zürich HB, about 20 min.','Verify the grave location on site signage.'],
+[1,'C.G. Jung Institute, Hornweg 28',47.3156,8.5791,'The training and research institute Jung inspired (founded 1948). Library of about 15,000 books. Look from outside; ask about visitor access.','Pin is the street address; no visitor hours found.'],
+[1,'Museum Haus C.G. Jung, Seestrasse 228',47.3106,8.5828,'Jung\'s house on the lake (lived here from 1909), now a museum since 2018. The reason for the trip: his study, the garden and the lake view.','Listings say Thursday about 12:30 to 17:00. Check cgjunghaus.ch and book ahead; this is why Thursday is planned for it.'],
+[2,'ETH Zürich University Archives',47.3763,8.5483,'Holds the C.G. Jung Papers (manuscripts, seminars, letters). Mostly for researchers, but you can ask about a visit or exhibits.','Weekday only; appointment likely. Pin is the ETH main building, not the archive door.'],
+[2,'Burghölzli psychiatric hospital, Lenggstrasse 31',47.3532,8.5704,'Where Jung started as a psychiatrist under Bleuler in 1900 and worked until 1909. See the grounds from outside.','Working hospital: respect patients, no interior visit expected.'],
+[2,'Rapperswil old town and castle',47.2273,8.8158,'Pretty lake town and your gateway to Bollingen. Train from Zürich HB about 35 to 40 min. Lunch or an afternoon walk on the lake bridge.',''],
+[2,'Bollingen Tower (approximate pin)',47.2205,8.8947,'Jung\'s retreat on the lake, built from 1923. The tower is privately owned and not open to the public; see the area and the lake shore from outside.','Local bus, taxi or a rental car from Rapperswil. Keep to public paths and respect the privacy of the owners.'],
+[3,'Option A: Einsiedeln Abbey',47.1271,8.7504,'Baroque abbey and pilgrimage town. Jung\'s Paracelsus lecture was linked to Einsiedeln; the Paracelsus birthplace is nearby.','Check the Paracelsus link before you rely on it. Train via Pfäffikon SZ.'],
+[3,'Option B: Basel Münster',47.5565,7.5928,'Jung grew up in the Basel area and studied medicine there. Walk the old town and see where his family lived and worked.','About 1 hr by train. Many Basel sites are exteriors only.'],
+[3,'Option C: Kesswil (Jung\'s birthplace)',47.5868,9.3140,'Village on Lake Constance where Jung was born in 1875. Small and quiet; best for completists.','Long day (about 1 hr 15 each way). Check a local plaque or museum before going.'],
+[4,'Psychological Club Zürich, Gemeindestrasse 27',47.3690,8.5525,'Founded in 1916 around Jung and his circle. Exterior only, a short walk or tram before your train home.','Mostly members and event guests.']
+];
+const m=L.map('map').setView([47.30,8.65],10);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:18}).addTo(m);
+const list=document.getElementById('list');let last=-1,mk=[];
+S.forEach((s,i)=>{
+ if(s[0]!==last){last=s[0];const h=document.createElement('div');h.className='day';h.textContent=D[s[0]];h.style.color=C[s[0]];list.appendChild(h);}
+ const ic=L.divIcon({html:`<div class="n" style="background:${C[s[0]]};border:2px solid #fff;box-shadow:0 1px 4px #0006">${i+1}</div>`,className:'',iconSize:[26,26],iconAnchor:[13,13]});
+ const mark=L.marker([s[2],s[3]],{icon:ic}).addTo(m).bindPopup(`<b>${s[1]}</b><br>${s[4]}`);mk.push(mark);
+ const e=document.createElement('div');e.className='stop';
+ e.innerHTML=`<div class="n" style="background:${C[s[0]]}">${i+1}</div><div><b>${s[1]}</b><span>${s[4]}</span>${s[5]?'<i>'+s[5]+'</i>':''}</div>`;
+ e.onclick=()=>{m.flyTo([s[2],s[3]],14);mark.openPopup();};list.appendChild(e);
+});
+m.fitBounds(L.latLngBounds(S.map(s=>[s[2],s[3]])).pad(.1));
+</script></body></html>
