@@ -6,7 +6,7 @@ Run from the repo root whenever a new episode is out:
 Each page keeps the episode as the headline (so shared links preview with the
 episode's own title and artwork) and pitches the app underneath.
 """
-import html, re, sys, urllib.request
+import datetime, html, json, re, sys, urllib.request
 from pathlib import Path
 
 import build_sitemap
@@ -18,6 +18,20 @@ APP_ID = "6806770673"
 # Apple's campaign tag: downloads from episode pages count as web-episode; the home page's links say web-home.
 CAMPAIGN = "pt=129382084&amp;ct=web-episode&amp;mt=8"
 STORE = f"https://apps.apple.com/app/apple-store/id{APP_ID}?{CAMPAIGN}"
+
+NEWSLETTER = "https://cgjunghelpdesk.substack.com"
+
+def answers(number, today=None):
+    """The block with Marcus's Substack answers from this episode's evening: tools/answers.json, only posts already out."""
+    today = today or datetime.date.today().isoformat()
+    posts = json.loads((ROOT / "tools" / "answers.json").read_text(encoding="utf-8"))
+    rows = [f'      <li><a href="{NEWSLETTER}/p/{p["slug"]}">{html.escape(p["title"])}</a></li>'
+            for p in posts if p["episode"] == number and p["published"] <= today]
+    if not rows: return ""
+    return ('  <section class="ep-answers">\n    <p class="eyebrow">From the discussion</p>\n'
+            '    <h2>Questions from this evening</h2>\n    <ul>\n' + "\n".join(rows) + '\n    </ul>\n'
+            f'    <p class="fine">My answers, free on <a href="{NEWSLETTER}">Substack</a>, a new one every Thursday.</p>\n'
+            '  </section>\n\n')
 
 def fetch():
     if len(sys.argv) > 1:
@@ -105,7 +119,7 @@ PAGE = """<!doctype html>
     <a class="btn ghost" href="{listen}">All podcast apps</a>
   </div>
 
-  <section class="ep-pitch">
+{answers}  <section class="ep-pitch">
     <div>
       <p class="eyebrow">Shared from the Jung Helpdesk app</p>
       <h2>This episode is one star on a map of sixty.</h2>
@@ -229,7 +243,7 @@ def main():
             title=html.escape(title), number=number, site=SITE, app_id=APP_ID, campaign=CAMPAIGN, store=STORE,
             summary=html.escape(summary), summary_attr=html.escape(about, quote=True),
             image=html.escape(image.group(1) if image else f"{SITE}/img/og.jpg", quote=True),
-            meta=html.escape(meta),
+            meta=html.escape(meta), answers=answers(number),
             audio=html.escape(html.unescape(enclosure.group(1)), quote=True),
             listen="https://redcircle.com/shows/c-g-jung-helpdesk",
         )
