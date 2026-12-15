@@ -15,7 +15,9 @@ FEED = "https://feeds.redcircle.com/c1a3de7b-1b92-4c7f-8e36-8484721d29f4"
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://cgjunghelpdesk.github.io"
 APP_ID = "6806770673"
-STORE = "https://apps.apple.com/app/jung-helpdesk/id6806770673"
+# Apple's campaign tag: downloads from episode pages count as web-episode; the home page's links say web-home.
+CAMPAIGN = "pt=129382084&amp;ct=web-episode&amp;mt=8"
+STORE = f"https://apps.apple.com/app/apple-store/id{APP_ID}?{CAMPAIGN}"
 
 def fetch():
     if len(sys.argv) > 1:
@@ -71,7 +73,7 @@ PAGE = """<!doctype html>
 <meta property="og:url" content="{site}/e/{number}">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#131110">
-<meta name="apple-itunes-app" content="app-id={app_id}, app-argument={site}/e/{number}">
+<meta name="apple-itunes-app" content="app-id={app_id}, affiliate-data={campaign}, app-argument={site}/e/{number}">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&display=swap">
@@ -224,7 +226,7 @@ def main():
         meta = " · ".join(p for p in [date.group(0) if date else "", minutes(tag(item, "itunes:duration"))] if p)
         about = description(tag(item, "description") or tag(item, "itunes:summary"))
         page = PAGE.format(
-            title=html.escape(title), number=number, site=SITE, app_id=APP_ID, store=STORE,
+            title=html.escape(title), number=number, site=SITE, app_id=APP_ID, campaign=CAMPAIGN, store=STORE,
             summary=html.escape(summary), summary_attr=html.escape(about, quote=True),
             image=html.escape(image.group(1) if image else f"{SITE}/img/og.jpg", quote=True),
             meta=html.escape(meta),
