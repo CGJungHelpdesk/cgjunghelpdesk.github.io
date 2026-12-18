@@ -7,7 +7,7 @@ const MAILERLITE_FORM = "202314437912167772";
 // ─────────────────────────────────────────────────────────────────────────
 
 // Counting page views and clicks with TelemetryDeck (privacy.html#visits).
-// No cookies, nothing stored in the browser. Never put typed text in here.
+// No cookies, nothing stored in the browser, nothing read from it but the page's own address. Never put typed text in here.
 const TELEMETRY_APP_ID = "BDA5954D-5535-41DE-ACB6-3D85309E170D";
 const TELEMETRY_NAMESPACE = "com.cgjunghelpdesk";
 function sendCount(extra = {}) {
@@ -16,8 +16,6 @@ function sendCount(extra = {}) {
       appID: TELEMETRY_APP_ID,
       namespace: TELEMETRY_NAMESPACE,
       url: location.href,
-      referrer: document.referrer,
-      locale: navigator.language,
       // Anything but the live site (this Mac, a preview) counts as a test.
       isTestMode: String(location.hostname !== "cgjunghelpdesk.github.io"),
       ...extra,

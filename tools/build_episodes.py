@@ -6,7 +6,7 @@ Run from the repo root whenever a new episode is out:
 Each page keeps the episode as the headline (so shared links preview with the
 episode's own title and artwork) and pitches the app underneath.
 """
-import datetime, html, json, re, sys, urllib.request
+import datetime, html, json, re, subprocess, sys, tempfile, urllib.request
 from pathlib import Path
 
 import build_sitemap
@@ -71,6 +71,26 @@ def minutes(raw):
     seconds = sum(p * 60 ** i for i, p in enumerate(reversed(parts)))
     return f"{round(seconds / 60)} min" if seconds else ""
 
+COVERS = ROOT / "e" / "img"
+
+def cover(number, source):
+    """A small copy of the episode's cover on this site, so opening a page asks no other server (LEGAL-2).
+    Fetched again only when the feed names another picture; needs a Mac's `sips`."""
+    COVERS.mkdir(exist_ok=True)
+    record = COVERS / "sources.json"
+    sources = json.loads(record.read_text(encoding="utf-8")) if record.exists() else {}
+    target = COVERS / f"{number}.jpg"
+    if sources.get(number) != source or not target.exists():
+        request = urllib.request.Request(source, headers={"User-Agent": "JungHelpdesk-site/1.0"})
+        with tempfile.TemporaryDirectory() as folder:
+            raw = Path(folder) / "cover"
+            raw.write_bytes(urllib.request.urlopen(request, timeout=40).read())
+            subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "80", "-Z", "396", str(raw),
+                            "--out", str(target)], check=True, capture_output=True)
+        sources[number] = source
+        record.write_text(json.dumps(sources, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return f"/e/img/{number}.jpg"
+
 PAGE = """<!doctype html>
 <html lang="en">
 <head>
@@ -90,7 +110,7 @@ PAGE = """<!doctype html>
 <meta name="apple-itunes-app" content="app-id={app_id}, affiliate-data={campaign}, app-argument={site}/e/{number}">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
@@ -100,7 +120,7 @@ PAGE = """<!doctype html>
 </header>
 <main class="ep">
   <div class="ep-card">
-    <img src="{image}" alt="" width="132" height="132">
+    <img src="{cover}" alt="" width="132" height="132">
     <div>
       <p class="eyebrow">Episode {number}</p>
       <h1>{title}</h1>
@@ -184,7 +204,7 @@ LIST = """<!doctype html>
 <meta name="theme-color" content="#131110">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
@@ -239,10 +259,11 @@ def main():
         date = re.search(r"\d{1,2} \w{3} \d{4}", tag(item, "pubDate"))
         meta = " · ".join(p for p in [date.group(0) if date else "", minutes(tag(item, "itunes:duration"))] if p)
         about = description(tag(item, "description") or tag(item, "itunes:summary"))
+        picture = html.unescape(image.group(1)) if image else f"{SITE}/img/og.jpg"
         page = PAGE.format(
             title=html.escape(title), number=number, site=SITE, app_id=APP_ID, campaign=CAMPAIGN, store=STORE,
             summary=html.escape(summary), summary_attr=html.escape(about, quote=True),
-            image=html.escape(image.group(1) if image else f"{SITE}/img/og.jpg", quote=True),
+            image=html.escape(picture, quote=True), cover=cover(number, picture),
             meta=html.escape(meta), answers=answers(number),
             audio=html.escape(html.unescape(enclosure.group(1)), quote=True),
             listen="https://redcircle.com/shows/c-g-jung-helpdesk",
