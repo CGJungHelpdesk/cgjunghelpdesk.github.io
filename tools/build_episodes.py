@@ -39,6 +39,19 @@ def fetch():
     request = urllib.request.Request(FEED, headers={"User-Agent": "JungHelpdesk-site/1.0"})
     return urllib.request.urlopen(request, timeout=40).read().decode("utf-8", "ignore")
 
+CATALOG = "https://raw.githubusercontent.com/CGJungHelpdesk/guided-listening-catalog/main/catalog.json"
+
+def catalog():
+    request = urllib.request.Request(CATALOG, headers={"User-Agent": "JungHelpdesk-site/1.0"})
+    return json.loads(urllib.request.urlopen(request, timeout=40).read())
+
+def rolls(number, data):
+    """The episode's mid-roll points and the lengths of every message, for the page's script; null while none was
+    ever put in. Run this builder again whenever `midrollLengths` in the catalog changes."""
+    entry, lengths = data.get("episodes", {}).get(number, {}), data.get("midrollLengths") or []
+    if not any(lengths) or not entry.get("midrolls") or not entry.get("audioLength"): return "null"
+    return json.dumps({"length": entry["audioLength"], "points": entry["midrolls"], "lengths": lengths})
+
 def tag(item, name):
     match = re.search(rf"<{name}[^>]*>(.*?)</{name}>", item, re.S)
     if not match: return ""
@@ -166,18 +179,31 @@ PAGE = """<!doctype html>
     const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
     const clock = (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
     document.getElementById("moment").textContent = " · starts at " + clock;
-    // Times are in the audio as delivered, with the inserts, the same as in the app.
+    // Times count the audio without messages in the middle, the same as in the app. The file's length
+    // says which messages are in it (the app's AudioInserts.swift); without a match none is assumed.
+    const rolls = {rolls};
+    const inFile = length => {{
+      if (!rolls || !isFinite(length)) return t;
+      let mixes = [[]];
+      rolls.points.forEach((at, i) => (rolls.lengths[i] || []).forEach((seconds, k, all) => {{
+        if (k === 0) mixes = mixes.concat(...mixes.map(mix => all.map(s => [...mix, [at, s]])));
+      }}));
+      const off = mix => Math.abs(mix.reduce((sum, roll) => sum + roll[1], 0) - (length - rolls.length));
+      const best = mixes.reduce((a, b) => off(b) < off(a) ? b : a);
+      return off(best) > 1 ? t : best.reduce((sum, [at, s]) => at <= t ? sum + s : sum, t);
+    }};
     const player = document.getElementById("player"), button = document.getElementById("play-from");
     player.currentTime = t;  // before loading, this is where playback will start
     let placed = false;      // some browsers drop that, so set it again once the length is known
     player.addEventListener("loadedmetadata", () => {{
-      if (!placed && Math.abs(player.currentTime - t) > 1) player.currentTime = t;
+      const start = inFile(player.duration);
+      if (!placed && Math.abs(player.currentTime - start) > 1) player.currentTime = start;
       placed = true;
     }}, {{ once: true }});
     button.textContent = "Play from " + clock;
     button.hidden = false;
     button.addEventListener("click", () => {{
-      player.currentTime = t;
+      player.currentTime = inFile(player.duration);  // not known yet: set again above
       player.play().catch(() => {{}});  // the controls below stay usable if the browser refuses
     }});
   }}
@@ -243,7 +269,7 @@ def write_list(episodes):
         LIST.format(site=SITE, store=STORE, lede=lede, rows=rows), encoding="utf-8")
 
 def main():
-    feed = fetch()
+    feed, data = fetch(), catalog()
     show_image = re.search(r'<itunes:image href="([^"]+)"', feed)
     episodes = []
     for item in re.findall(r"<item>(.*?)</item>", feed, re.S):
@@ -264,7 +290,7 @@ def main():
             title=html.escape(title), number=number, site=SITE, app_id=APP_ID, campaign=CAMPAIGN, store=STORE,
             summary=html.escape(summary), summary_attr=html.escape(about, quote=True),
             image=html.escape(picture, quote=True), cover=cover(number, picture),
-            meta=html.escape(meta), answers=answers(number),
+            meta=html.escape(meta), answers=answers(number), rolls=rolls(number, data),
             audio=html.escape(html.unescape(enclosure.group(1)), quote=True),
             listen="https://redcircle.com/shows/c-g-jung-helpdesk",
         )
