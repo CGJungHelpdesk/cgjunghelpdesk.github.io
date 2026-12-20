@@ -83,18 +83,31 @@
     const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
     const clock = (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
     document.getElementById("moment").textContent = " · starts at " + clock;
-    // Times are in the audio as delivered, with the inserts, the same as in the app.
+    // Times count the audio without messages in the middle, the same as in the app. The file's length
+    // says which messages are in it (the app's AudioInserts.swift); without a match none is assumed.
+    const rolls = null;
+    const inFile = length => {
+      if (!rolls || !isFinite(length)) return t;
+      let mixes = [[]];
+      rolls.points.forEach((at, i) => (rolls.lengths[i] || []).forEach((seconds, k, all) => {
+        if (k === 0) mixes = mixes.concat(...mixes.map(mix => all.map(s => [...mix, [at, s]])));
+      }));
+      const off = mix => Math.abs(mix.reduce((sum, roll) => sum + roll[1], 0) - (length - rolls.length));
+      const best = mixes.reduce((a, b) => off(b) < off(a) ? b : a);
+      return off(best) > 1 ? t : best.reduce((sum, [at, s]) => at <= t ? sum + s : sum, t);
+    };
     const player = document.getElementById("player"), button = document.getElementById("play-from");
     player.currentTime = t;  // before loading, this is where playback will start
     let placed = false;      // some browsers drop that, so set it again once the length is known
     player.addEventListener("loadedmetadata", () => {
-      if (!placed && Math.abs(player.currentTime - t) > 1) player.currentTime = t;
+      const start = inFile(player.duration);
+      if (!placed && Math.abs(player.currentTime - start) > 1) player.currentTime = start;
       placed = true;
     }, { once: true });
     button.textContent = "Play from " + clock;
     button.hidden = false;
     button.addEventListener("click", () => {
-      player.currentTime = t;
+      player.currentTime = inFile(player.duration);  // not known yet: set again above
       player.play().catch(() => {});  // the controls below stay usable if the browser refuses
     });
   }
